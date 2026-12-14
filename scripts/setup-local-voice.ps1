@@ -5,7 +5,7 @@ $ErrorActionPreference = "Stop"
 $root = Join-Path (Split-Path -Parent $PSScriptRoot) "tts"
 New-Item -ItemType Directory -Force $root | Out-Null
 
-# Keep uv's cache, its Python and the Hugging Face cache on D:, not in C:\Users.
+# Keep uv's cache, its Python and the Hugging Face cache inside the project, not in your user folder.
 $env:UV_CACHE_DIR = "$root\.uv-cache"
 $env:UV_PYTHON_INSTALL_DIR = "$root\python"
 $env:HF_HOME = "$root\hf"

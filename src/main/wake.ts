@@ -13,7 +13,7 @@ import { mayBeHerNameMisheard, SAID_HER_NAME } from "./wakename";
  * "Hi Ava": a hidden window runs Vosk (offline speech recognition, WebAssembly)
  * on the microphone, limited to a few phrases. It has its own preload with no
  * access to chat, files or settings, because its page must allow eval.
- * The model is served from D:\Projects\Ava\wake through the ava-wake: scheme;
+ * The model is served from the project's wake folder through the ava-wake: scheme;
  * the window keeps an extracted copy in its own storage (under data\electron).
  */
 

@@ -340,7 +340,7 @@ export const TOOLS = [
   }),
   tool({
     name: "project_status",
-    description: "Git status of one project folder (branch, uncommitted changes, last commit), or of every folder in D:\\Projects when no path is given.",
+    description: "Git status of one project folder (branch, uncommitted changes, last commit), or of every folder in their projects folder when no path is given.",
     schema: z.object({ path: z.string().optional().describe("Full path of a project folder, e.g. D:\\Projects\\Ava.") }),
     label: ({ path }) => (path ? `Checking ${basename(path)}` : "Checking all projects"),
     async run({ path }) {

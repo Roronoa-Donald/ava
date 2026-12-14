@@ -14,7 +14,7 @@ nsis:
   allowToChangeInstallationDirectory: true
   createDesktopShortcut: true
   shortcutName: Ava
-# Her own voice: the OmniVoice server script and her voice clip (the Python and model stay in D:\Projects\Ava\tts).
+# Her own voice: the OmniVoice server script and her voice clip (the Python and model stay in the tts folder next to the app).
 extraResources:
   - from: scripts/tts
     to: tts
