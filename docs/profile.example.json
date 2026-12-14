@@ -1,0 +1,15 @@
+{
+  "ownerName": "Alex",
+  "offLimits": [
+    { "path": "E:\\Work", "words": "\\bwork\\b", "label": "your employer's work" }
+  ],
+  "readOnly": ["D:\\Notes\\Archive"],
+  "readOnlyRoots": ["D:\\Notes"],
+  "projectsRoot": "D:\\Projects",
+  "skillsLedger": "D:\\Tools\\skills.json",
+  "skillsPython": "D:\\Tools\\.venv\\Scripts\\python.exe",
+  "notesIndex": "D:\\Notes\\Index.md",
+  "claudeCodeDir": "D:\\Tools",
+  "ollamaExe": "",
+  "ollamaModels": ""
+}

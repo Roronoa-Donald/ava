@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      The hidden page that listens for "Hi Ava". The offline speech engine (Vosk,
+      WebAssembly) needs eval and a blob: worker, so this page has its own policy
+      and its own tiny preload, with no access to chat, files or settings.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' blob:; worker-src blob:; connect-src data: ava-wake:"
+    />
+    <title>Ava wake word</title>
+  </head>
+  <body>
+    <script type="module" src="/src/wake.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+appId: com.mateichebeleu.ava
+productName: Ava
+directories:
+  output: release
+  buildResources: resources
+files:
+  - out/**
+  - package.json
+win:
+  target: nsis
+  icon: resources/icon.png
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  shortcutName: Ava
+# Her own voice: the OmniVoice server script and her voice clip (the Python and model stay in D:\Projects\Ava\tts).
+extraResources:
+  - from: scripts/tts
+    to: tts
+    filter:
+      - server.py
+      - voice/**

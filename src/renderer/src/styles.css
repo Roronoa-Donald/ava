@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: hsl(222 45% 3%);
+  --color-panel: hsl(222 30% 8%);
+  --color-line: hsl(205 40% 70% / 0.12);
+  --color-ink: hsl(200 30% 92%);
+  --color-mute: hsl(205 15% 62%);
+  --color-holo: hsl(193 100% 68%);
+  --color-blush: hsl(330 100% 70%);
+  --color-moss: hsl(110 30% 62%);
+  --color-warn: hsl(38 95% 64%);
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--color-void);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.drag {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+.selectable {
+  user-select: text;
+}
+
+/* Ava fades out softly at the edges of her canvas, so nothing looks cut. */
+.holo-fade {
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+}
+.holo-emitter {
+  background: radial-gradient(closest-side, hsl(193 100% 68% / 0.5), hsl(193 100% 68% / 0.07) 70%, transparent);
+  box-shadow: 0 0 22px hsl(193 100% 68% / 0.35);
+}
+.holo-cone {
+  background: linear-gradient(to top, hsl(193 100% 68% / 0.16), hsl(193 100% 68% / 0.03) 70%, transparent);
+  clip-path: polygon(40% 100%, 60% 100%, 100% 0, 0 0);
+}
+.stage-glow {
+  background: radial-gradient(60% 55% at 50% 45%, hsl(200 80% 40% / 0.16), transparent 70%),
+    radial-gradient(40% 30% at 50% 95%, hsl(330 90% 55% / 0.07), transparent 70%);
+}
+.log-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 8px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 8px), transparent 100%);
+}
+.scroll-thin::-webkit-scrollbar {
+  width: 6px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: hsl(205 40% 70% / 0.15);
+  border-radius: 3px;
+}
+.listen-ring {
+  box-shadow: 0 0 0 calc(2px + var(--lvl, 0) * 10px) hsl(330 100% 70% / 0.25);
+  transition: box-shadow 80ms linear;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.rise {
+  animation: rise 0.25s ease-out;
+}
+@keyframes pulse-dot {
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse-dot {
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}
+
+/* ── Desktop widget (index.html#widget) ─────────────────────────────────── */
+html.widget,
+html.widget body,
+html.widget #root {
+  background: transparent;
+}
+html.widget .widget-stage {
+  cursor: pointer;
+}
+.widget-aura {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.widget-stage.listening .widget-aura {
+  opacity: 1;
+  background: radial-gradient(42% 30% at 50% 92%, hsl(330 100% 70% / 0.22), transparent 70%);
+}
+.widget-stage.thinking .widget-aura {
+  opacity: 1;
+  background: radial-gradient(42% 30% at 50% 92%, hsl(193 100% 68% / 0.16), transparent 70%);
+  animation: pulse-dot 1.1s ease-in-out infinite;
+}
+.widget-stage.listening .widget-emitter {
+  background: radial-gradient(closest-side, hsl(330 100% 70% / 0.65), hsl(330 100% 70% / 0.1) 70%, transparent);
+  box-shadow: 0 0 22px hsl(330 100% 70% / 0.45);
+  animation: pulse-dot 0.9s ease-in-out infinite;
+}
+.widget-stage.thinking .widget-emitter {
+  animation: pulse-dot 0.7s ease-in-out infinite;
+}
+.widget-shade {
+  background: radial-gradient(38% 34% at 50% 42%, hsl(222 45% 3% / 0.55), hsl(222 45% 3% / 0.25) 60%, transparent 100%);
+}
+
+/* Health: amber when something is slow, red when something is broken. */
+.health-dot.slow {
+  background: var(--color-warn);
+  box-shadow: 0 0 10px hsl(38 95% 64% / 0.8);
+}
+.health-dot.down {
+  background: hsl(0 90% 62%);
+  box-shadow: 0 0 12px hsl(0 90% 62% / 0.9);
+  animation: pulse-dot 1.2s ease-in-out infinite;
+}

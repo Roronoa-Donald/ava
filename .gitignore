@@ -1,0 +1,11 @@
+node_modules/
+out/
+release/
+data/
+stt/
+*.log
+*.tsbuildinfo
+wake
+/tts/
+.env*
+!.env.example
