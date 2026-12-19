@@ -9,7 +9,7 @@ thinks on your own GPU, and hands real work to Claude Code.**
 
 Created by **[Matei Chebeleu](https://github.com/mchebeleu)** · built with **[Claude Code](https://claude.com/claude-code)** by **[Anthropic](https://www.anthropic.com)**
 
-[Features](#features) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Make her yours](#make-her-yours) · [Safety](#safety-by-design) · [Credits](#credits)
+[Features](#features) · [How it works](#how-it-works) · [Quick start](#quick-start) · [Make her yours](#make-her-yours) · [Safety](#safety-by-design) · [Changelog](CHANGELOG.md) · [Credits](#credits)
 
 </div>
 
